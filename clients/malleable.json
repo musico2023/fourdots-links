@@ -8,24 +8,24 @@
     "is_live": true,
     "theme": {
       "colors": {
-        "bg": "#F9F6F2",
-        "surface": "#F3EDE7",
+        "bg": "#F9F9F9",
+        "surface": "#F3F1EE",
         "text": "#282828",
         "muted": "#6E6863",
-        "line": "#E2D8CD",
+        "line": "#DEDAD5",
         "accent": "#282828",
-        "accent_text": "#F3EDE7"
+        "accent_text": "#F9F9F9"
       },
       "fonts": {
         "display": {
           "source": "google",
-          "family": "Roboto Condensed",
-          "weights": "400;500;600"
+          "family": "Roboto",
+          "weights": "300;400;500"
         },
         "heading": {
           "source": "google",
-          "family": "Cormorant Garamond",
-          "weights": "400;500"
+          "family": "Roboto Condensed",
+          "weights": "400"
         },
         "body": {
           "source": "google",
@@ -33,13 +33,17 @@
           "weights": "300;400;500"
         }
       },
-      "radius": 2,
+      "radius": 0,
       "button_shape": "square",
       "heading_case": "upper",
-      "heading_tracking": 0.14,
-      "card_style": "flat",
-      "section_style": "label",
-      "max_width": 440
+      "heading_tracking": 0.02,
+      "card_style": "gallery",
+      "section_style": "title",
+      "max_width": 440,
+      "feature_fx": "glint",
+      "feature_colors": [
+        "#B8955A"
+      ]
     },
     "settings": {
       "tz": "America/Toronto",
@@ -105,7 +109,8 @@
         "sub": "Fairmined gold and silver, made in Toronto",
         "cta": "Shop gifts",
         "url": "https://malleable.ca/collections/gifts",
-        "event": "ViewContent"
+        "event": "ViewContent",
+        "featured": true
       }
     },
     {
