@@ -75,7 +75,7 @@
         "date_tab": "Complimentary consultation",
         "sub": "No cost · No obligation",
         "cta": "Book",
-        "url": "https://go.northskingevity.com/#book",
+        "url": "https://www.northskingevity.com/treatments#consultation",
         "event": "Schedule",
         "focus": "top"
       }
@@ -85,7 +85,7 @@
       "data": {
         "label": "Book a complimentary consultation",
         "note": "Skin assessment and a plan built around you",
-        "url": "https://go.northskingevity.com/#book",
+        "url": "https://www.northskingevity.com/treatments#consultation",
         "style": "primary",
         "icon": "calendar",
         "event": "Schedule"
