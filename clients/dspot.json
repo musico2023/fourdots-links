@@ -26,13 +26,18 @@
           "source": "google",
           "family": "Poppins",
           "weights": "400;500"
+        },
+        "heading": {
+          "source": "google",
+          "family": "Mystery Quest",
+          "weights": "400"
         }
       },
-      "radius": 20,
+      "radius": 22,
       "button_shape": "pill",
       "heading_case": "none",
       "heading_tracking": 0,
-      "card_style": "raised",
+      "card_style": "candy",
       "section_style": "title",
       "max_width": 460,
       "feature_colors": [
@@ -42,7 +47,8 @@
         "#5A3A2C",
         "#FFFFFF",
         "#FFD27A"
-      ]
+      ],
+      "pattern": "sprinkles"
     },
     "settings": {
       "tz": "America/Toronto",
@@ -63,7 +69,7 @@
     {
       "type": "header",
       "data": {
-        "image_path": "b40d7e56-b0d2-48e1-adcf-5810ff055536/uploads/mxlogo01-dspot-logo-sm.png",
+        "image_path": "https://dspotdessert.com/assets/uploads/dspot-logo2x.png",
         "image_style": "logo",
         "tagline": "A restaurant that’s as fun as you are!"
       }
