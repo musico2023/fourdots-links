@@ -51,7 +51,7 @@
       "max_width": 460,
       "pattern": "spiral",
       "pattern_image": "https://sugardaddydoughnuts.com/assets/img/bag-spiral.webp",
-      "feature_fx": "steam"
+      "feature_fx": "glow"
     },
     "settings": {
       "tz": "America/Toronto",
