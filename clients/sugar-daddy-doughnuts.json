@@ -8,13 +8,15 @@
     "is_live": true,
     "theme": {
       "colors": {
-        "bg": "#E8280B",
+        "bg": "#E83D28",
         "surface": "#C21F05",
         "text": "#F5F0DC",
         "muted": "#F7D9C8",
-        "line": "rgba(245,240,220,.28)",
+        "line": "rgba(245,240,220,.35)",
         "accent": "#FEDC01",
-        "accent_text": "#0A0A0A"
+        "accent_text": "#0A0A0A",
+        "bg2": "#C54838",
+        "ink": "#0A0A0A"
       },
       "fonts": {
         "display": {
@@ -36,17 +38,20 @@
         "body": {
           "source": "google",
           "family": "Archivo",
-          "weights": "400;500;600;700"
+          "weights": "400;500;600;700;800"
         }
       },
-      "radius": 18,
+      "radius": 16,
       "button_shape": "pill",
       "heading_case": "none",
       "heading_tracking": 0,
-      "card_style": "flat",
+      "card_style": "offset",
       "section_style": "title",
-      "texture": true,
-      "max_width": 460
+      "texture": false,
+      "max_width": 460,
+      "pattern": "spiral",
+      "pattern_image": "https://sugardaddydoughnuts.com/assets/img/bag-spiral.webp",
+      "feature_fx": "steam"
     },
     "settings": {
       "tz": "America/Toronto",
@@ -82,7 +87,8 @@
         "sub": "We bring the doughnuts. You take the credit.",
         "cta": "Enter",
         "url": "https://go.sugardaddydoughnuts.com/raffle",
-        "event": "Lead"
+        "event": "Lead",
+        "featured": true
       }
     },
     {
