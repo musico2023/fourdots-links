@@ -459,14 +459,26 @@ async function vStats() {
 }
 
 /* ---------- team ---------- */
+// Fourdots staff get every client (a team row with no client), now and as clients are added.
+const STAFF = /@fourdots\.(ca|io)$/i;
+async function addPerson(email, clientId) {
+  const all = STAFF.test(email) || !clientId;
+  must(await sb.from("team").insert({ client_id: all ? null : clientId, email, role: "editor" }));
+  return all;
+}
 async function vTeam() {
   const v = $("#view"); v.innerHTML = `<h2>Team</h2><div class="card hint">Loading…</div>`;
   try {
     const rows = must(await sb.from("team").select("*").eq("client_id", S.client.id).order("added_at"));
-    v.innerHTML = `<h2>Team for ${esc(S.client.name)}</h2><div class="card"><p class="hint" style="margin-top:0">People here can edit this client's page and see signups. They sign in at this address with “First time? Set password”. Fourdots admins see every client.</p>
+    const staff = S.me.admin ? must(await sb.from("team").select("*").is("client_id", null).order("added_at")) : [];
+    v.innerHTML = `<h2>Team for ${esc(S.client.name)}</h2><div class="card"><p class="hint" style="margin-top:0">People here can edit this client's page and see signups. Add client staff here; Fourdots staff go in the list below. They sign in at this address with “First time? Set password”. Fourdots admins see every client.</p>
       <table class="t">${rows.map(r => `<tr><td>${esc(r.email)}</td><td style="text-align:right"><button class="b s d" data-rm="${r.id}">Remove</button></td></tr>`).join("") || '<tr><td class="hint">Nobody yet.</td></tr>'}</table>
-      <div class="row" style="margin-top:14px"><input id="temail" type="email" placeholder="name@client.com"><button class="b p n" id="tadd">Add</button></div></div>`;
-    $("#tadd").onclick = async () => { const email = $("#temail").value.trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("Enter an email", true); try { must(await sb.from("team").insert({ client_id: S.client.id, email, role: "editor" })); vTeam(); toast("Added"); } catch (e) { toast(e.message, true); } };
+      <div class="row" style="margin-top:14px"><input id="temail" type="email" placeholder="name@client.com"><button class="b p n" id="tadd">Add</button></div></div>`
+      + (S.me.admin ? `<h2 style="margin-top:26px">Fourdots team</h2><div class="card"><p class="hint" style="margin-top:0">Everyone here can open every client, including new ones, and switch between them from the menu at the top. Any @fourdots.ca or @fourdots.io email added on a client's team lands here automatically.</p>
+      <table class="t">${staff.map(r => `<tr><td>${esc(r.email)}${r.role === "owner" ? ' <span class="hint">owner</span>' : ""}</td><td style="text-align:right">${r.role === "owner" || r.email === S.me.email ? "" : `<button class="b s d" data-rm="${r.id}">Remove</button>`}</td></tr>`).join("")}</table>
+      <div class="row" style="margin-top:14px"><input id="semail" type="email" placeholder="name@fourdots.ca"><button class="b p n" id="sadd">Add</button></div></div>` : "");
+    $("#tadd").onclick = async () => { const email = $("#temail").value.trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("Enter an email", true); try { const all = await addPerson(email, S.client.id); vTeam(); toast(all ? "Added to all clients" : "Added"); } catch (e) { toast(e.message, true); } };
+    if ($("#sadd")) $("#sadd").onclick = async () => { const email = $("#semail").value.trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("Enter an email", true); try { await addPerson(email, null); vTeam(); toast("Added to all clients"); } catch (e) { toast(e.message, true); } };
     $$("[data-rm]", v).forEach(b => b.onclick = async () => { if (!confirm("Remove this person?")) return; try { must(await sb.from("team").delete().eq("id", b.dataset.rm)); vTeam(); } catch (e) { toast(e.message, true); } });
   } catch (e) { v.innerHTML = `<div class="card">${esc(e.message)}</div>`; }
 }

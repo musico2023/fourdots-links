@@ -12,7 +12,7 @@ Branded link-in-bio pages for Fourdots clients, bundled into social retainers. O
 
 ## Data
 
-Supabase project `fourdots-links` (`glevumoytvkiryjogrvc`, ca-central-1). Row-level security limits every team member to their own clients; `team` rows with no client are Fourdots admins. GHL tokens live in `client_secrets`, readable only by the server functions (which check `LINKS_SERVER_KEY`).
+Supabase project `fourdots-links` (`glevumoytvkiryjogrvc`, ca-central-1). Row-level security limits every team member to their own clients; `team` rows with no client are Fourdots staff: they see every client and switch between them from the menu at the top of `/admin`. Adding an @fourdots.ca or @fourdots.io email on any team makes it an all-clients row. GHL tokens live in `client_secrets`, readable only by the server functions (which check `LINKS_SERVER_KEY`).
 
 ## Environment (Vercel)
 
