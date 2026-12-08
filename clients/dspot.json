@@ -8,11 +8,11 @@
     "is_live": true,
     "theme": {
       "colors": {
-        "bg": "#FAF4ED",
+        "bg": "#AC94C5",
         "surface": "#FFFFFF",
-        "text": "#513528",
-        "muted": "#8A6F62",
-        "line": "#EADFD3",
+        "text": "#3D271D",
+        "muted": "#3D271D",
+        "line": "rgba(61,39,29,.16)",
         "accent": "#99D8D9",
         "accent_text": "#3D271D"
       },
@@ -34,7 +34,15 @@
       "heading_tracking": 0,
       "card_style": "raised",
       "section_style": "title",
-      "max_width": 460
+      "max_width": 460,
+      "feature_colors": [
+        "#99D8D9",
+        "#F6A5C0",
+        "#B5D36B",
+        "#5A3A2C",
+        "#FFFFFF",
+        "#FFD27A"
+      ]
     },
     "settings": {
       "tz": "America/Toronto",
@@ -57,7 +65,7 @@
       "data": {
         "image_path": "b40d7e56-b0d2-48e1-adcf-5810ff055536/uploads/mxlogo01-dspot-logo-sm.png",
         "image_style": "logo",
-        "tagline": "Your dessert spot"
+        "tagline": "A restaurant that’s as fun as you are!"
       }
     },
     {
@@ -69,7 +77,8 @@
         "sub": "New pistachio desserts, in-store",
         "cta": "See the menu",
         "url": "https://dspotdessert.com/pistachio-series/",
-        "event": "ViewContent"
+        "event": "ViewContent",
+        "featured": true
       }
     },
     {
