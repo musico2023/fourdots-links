@@ -9,6 +9,7 @@
     "theme": {
       "colors": {
         "bg": "#FBF8F3",
+        "bg2": "#ECE3D5",
         "surface": "#F5EFE6",
         "text": "#1F3A31",
         "muted": "#5E6F67",
@@ -25,7 +26,8 @@
         "heading": {
           "source": "google",
           "family": "Cormorant Garamond",
-          "weights": "400;500;600"
+          "weights": "500;600",
+          "italic": true
         },
         "body": {
           "source": "google",
@@ -33,13 +35,19 @@
           "weights": "300;400;500"
         }
       },
-      "radius": 14,
+      "radius": 18,
       "button_shape": "pill",
       "heading_case": "upper",
       "heading_tracking": 0.08,
-      "card_style": "outline",
-      "section_style": "label",
-      "max_width": 460
+      "card_style": "clinic",
+      "section_style": "title",
+      "max_width": 460,
+      "pattern": "contour",
+      "feature_fx": "glint",
+      "feature_colors": [
+        "#D2B988",
+        "#8A6C38"
+      ]
     },
     "settings": {
       "tz": "America/Toronto",
@@ -63,7 +71,7 @@
       "data": {
         "image_path": "https://www.northskingevity.com/assets/site/logo-gold-h.png",
         "image_style": "logo",
-        "tagline": "Medical aesthetics & longevity",
+        "tagline": "Medical aesthetics & *longevity*",
         "sub": "Physician-led · Vaughan"
       }
     },
@@ -77,7 +85,8 @@
         "cta": "Book",
         "url": "https://www.northskingevity.com/treatments#consultation",
         "event": "Schedule",
-        "focus": "top"
+        "focus": "top",
+        "featured": true
       }
     },
     {
