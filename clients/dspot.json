@@ -53,7 +53,8 @@
         "#FFFFFF",
         "#FFD27A"
       ],
-      "pattern": "sprinkles"
+      "pattern": "sprinkles",
+      "pattern_overlay": 0.35
     },
     "settings": {
       "tz": "America/Toronto",
