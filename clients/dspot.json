@@ -2,8 +2,10 @@
   "client": {
     "name": "D Spot Dessert Café",
     "slug": "dspot",
-    "domains": [],
-    "is_live": false,
+    "domains": [
+      "bio.dspotdessert.com"
+    ],
+    "is_live": true,
     "theme": {
       "colors": {
         "bg": "#FAF4ED",

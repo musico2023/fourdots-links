@@ -2,8 +2,10 @@
   "client": {
     "name": "Sugar Daddy Doughnuts",
     "slug": "sugar-daddy-doughnuts",
-    "domains": [],
-    "is_live": false,
+    "domains": [
+      "bio.sugardaddydoughnuts.com"
+    ],
+    "is_live": true,
     "theme": {
       "colors": {
         "bg": "#E8280B",

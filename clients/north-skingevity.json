@@ -2,8 +2,10 @@
   "client": {
     "name": "North Skingevity",
     "slug": "north-skingevity",
-    "domains": [],
-    "is_live": false,
+    "domains": [
+      "bio.northskingevity.com"
+    ],
+    "is_live": true,
     "theme": {
       "colors": {
         "bg": "#FBF8F3",

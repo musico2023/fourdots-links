@@ -2,8 +2,10 @@
   "client": {
     "name": "Malleable Jewellers",
     "slug": "malleable",
-    "domains": [],
-    "is_live": false,
+    "domains": [
+      "bio.malleable.ca"
+    ],
+    "is_live": true,
     "theme": {
       "colors": {
         "bg": "#F9F6F2",
