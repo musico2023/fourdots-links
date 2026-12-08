@@ -1,0 +1,198 @@
+{
+  "client": {
+    "name": "Sugar Daddy Doughnuts",
+    "slug": "sugar-daddy-doughnuts",
+    "domains": [],
+    "is_live": false,
+    "theme": {
+      "colors": {
+        "bg": "#E8280B",
+        "surface": "#C21F05",
+        "text": "#F5F0DC",
+        "muted": "#F7D9C8",
+        "line": "rgba(245,240,220,.28)",
+        "accent": "#FEDC01",
+        "accent_text": "#0A0A0A"
+      },
+      "fonts": {
+        "display": {
+          "source": "upload",
+          "family": "Raspberie",
+          "files": [
+            {
+              "url": "https://sugardaddydoughnuts.com/assets/fonts/Raspberie-Regular.woff2",
+              "weight": 400,
+              "style": "normal"
+            },
+            {
+              "url": "https://sugardaddydoughnuts.com/assets/fonts/Raspberie-Italic.woff2",
+              "weight": 400,
+              "style": "italic"
+            }
+          ]
+        },
+        "body": {
+          "source": "google",
+          "family": "Archivo",
+          "weights": "400;500;600;700"
+        }
+      },
+      "radius": 18,
+      "button_shape": "pill",
+      "heading_case": "none",
+      "heading_tracking": 0,
+      "card_style": "flat",
+      "section_style": "title",
+      "texture": true,
+      "max_width": 460
+    },
+    "settings": {
+      "tz": "America/Toronto",
+      "default_tag": "sugar-daddy-list",
+      "utm": {
+        "enabled": true,
+        "source": "instagram",
+        "medium": "social",
+        "campaign": "link_in_bio"
+      },
+      "seo_title": "Sugar Daddy Doughnuts · Hot mini doughnuts on Dundas West",
+      "seo_description": "Hot mini doughnuts made to order at 1221 Dundas St W, Toronto. Delivery, catering and events, and FWB rewards.",
+      "favicon_path": "https://sugardaddydoughnuts.com/assets/img/icon-2.png",
+      "hide_footer": true
+    }
+  },
+  "blocks": [
+    {
+      "type": "header",
+      "data": {
+        "image_path": "https://sugardaddydoughnuts.com/assets/img/logo-full-1.png",
+        "image_style": "logo",
+        "tagline": "Hot mini doughnuts, made to order",
+        "sub": "Dundas West · Toronto"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://go.sugardaddydoughnuts.com/images/quickie-bar.jpg",
+        "chip": "Raffle",
+        "date_tab": "Win a Quickie @ Work",
+        "sub": "We bring the doughnuts. You take the credit.",
+        "cta": "Enter",
+        "url": "https://go.sugardaddydoughnuts.com/raffle",
+        "event": "Lead"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "style": "banner",
+        "label": "Order for pickup or delivery",
+        "image_path": "https://cdn.filestackcontent.com/compress=m:true/quality=v:80/cache=expiry:max/no_metadata/mCtJiC3XTHmhyS0rRXx7",
+        "url": "https://sites.ambassador.ai/?s=sugardaddydundas",
+        "event": "InitiateCheckout"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "text": "Join FWB"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "style": "banner",
+        "label": "Join FWB, get a free 6-Pack",
+        "image_path": "https://cdn.filestackcontent.com/compress=m:true/quality=v:80/cache=expiry:max/no_metadata/D6UfuyYwTqWnUOgw1aip",
+        "url": "https://sugardaddydoughnuts.com/#fwb",
+        "event": "Lead"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "text": "Throwing something?"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://sugardaddydoughnuts.com/assets/img/quickie-booth.jpg",
+        "chip": "Holiday parties",
+        "date_tab": "Catering and events",
+        "sub": "Quickie Bar from $600 · Private Affair from $1,800",
+        "cta": "Book a call",
+        "url": "https://sugardaddydoughnuts.com/catering",
+        "event": "Lead"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://sugardaddydoughnuts.com/assets/img/spread.jpg",
+        "chip": "From $100",
+        "date_tab": "Delivered hot",
+        "sub": "By the Box or the Bucket",
+        "cta": "Order delivery",
+        "url": "https://sugardaddydoughnuts.com/delivery",
+        "event": "InitiateCheckout"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "text": "Find us"
+      }
+    },
+    {
+      "type": "locations",
+      "data": {
+        "items": [
+          {
+            "key": "dundas-west",
+            "name": "Dundas West",
+            "address": "1221 Dundas St W, Unit 3, Toronto, ON M6J 1X8",
+            "map": true,
+            "map_query": "Sugar Daddy Doughnuts, 1221 Dundas St W, Toronto",
+            "hours": [
+              "12pm – 9pm",
+              "",
+              "",
+              "6pm – 11pm",
+              "6pm – 11pm",
+              "6pm – 1am",
+              "12pm – 1am"
+            ],
+            "actions": [
+              {
+                "kind": "directions",
+                "label": "Get directions",
+                "url": "https://www.google.com/maps/search/?api=1&query=Sugar+Daddy+Doughnuts+1221+Dundas+St+W+Toronto"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "socials",
+      "data": {
+        "items": [
+          {
+            "icon": "instagram",
+            "url": "https://www.instagram.com/sugardaddydoughnuts"
+          },
+          {
+            "icon": "email",
+            "url": "mailto:hello@sugardaddydoughnuts.com"
+          },
+          {
+            "icon": "web",
+            "url": "https://sugardaddydoughnuts.com"
+          }
+        ]
+      }
+    }
+  ]
+}

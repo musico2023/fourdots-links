@@ -1,0 +1,189 @@
+{
+  "client": {
+    "name": "D Spot Dessert Café",
+    "slug": "dspot",
+    "domains": [],
+    "is_live": false,
+    "theme": {
+      "colors": {
+        "bg": "#FAF4ED",
+        "surface": "#FFFFFF",
+        "text": "#513528",
+        "muted": "#8A6F62",
+        "line": "#EADFD3",
+        "accent": "#99D8D9",
+        "accent_text": "#3D271D"
+      },
+      "fonts": {
+        "display": {
+          "source": "google",
+          "family": "Fredoka",
+          "weights": "500;600;700"
+        },
+        "body": {
+          "source": "google",
+          "family": "Poppins",
+          "weights": "400;500"
+        }
+      },
+      "radius": 20,
+      "button_shape": "pill",
+      "heading_case": "none",
+      "heading_tracking": 0,
+      "card_style": "raised",
+      "section_style": "title",
+      "max_width": 460
+    },
+    "settings": {
+      "tz": "America/Toronto",
+      "default_tag": "dspot-list",
+      "utm": {
+        "enabled": true,
+        "source": "instagram",
+        "medium": "social",
+        "campaign": "link_in_bio"
+      },
+      "seo_title": "D Spot Dessert Café · Order, menu and locations",
+      "seo_description": "Dessert café with locations across Canada and in Texas. Order online, see the menu, find a location, book catering and celebrations.",
+      "favicon_path": "https://dspotdessert.com/assets/uploads/dspot-icon-32.png",
+      "hide_footer": true
+    }
+  },
+  "blocks": [
+    {
+      "type": "header",
+      "data": {
+        "image_path": "https://dspotdessert.com/assets/uploads/dspot-logo2x.png",
+        "image_style": "logo",
+        "tagline": "Your dessert spot"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "b40d7e56-b0d2-48e1-adcf-5810ff055536/uploads/mxe4imwf-pistachio-cheesecake.jpg",
+        "chip": "Limited time 💚",
+        "date_tab": "The Pistachio Series",
+        "sub": "New pistachio desserts, in-store",
+        "cta": "See the menu",
+        "url": "https://dspotdessert.com/pistachio-series/",
+        "event": "ViewContent"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "style": "banner",
+        "label": "Order online",
+        "image_path": "https://cdn.filestackcontent.com/compress=m:true/quality=v:80/cache=expiry:max/no_metadata/zUkW9cNMRTi1C9D4IDP5",
+        "url": "https://d-spot-dessert-cafe.deliverectdirect.com/",
+        "event": "InitiateCheckout"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "style": "banner",
+        "label": "Find a location",
+        "image_path": "https://cdn.filestackcontent.com/compress=m:true/quality=v:80/cache=expiry:max/no_metadata/ZEMU3woSTCS3z2jOxUHr",
+        "url": "https://dspotdessert.com/locations/",
+        "event": "FindLocation"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://dspotdessertcom.swipepages.media/2025/8/6848785dc8d704001229e96e/dsc06166-min-min-1500.webp",
+        "chip": "Now booking",
+        "date_tab": "Catering for any event",
+        "sub": "Office, parties and weddings",
+        "cta": "Get a quote",
+        "url": "https://go.dspotdessert.com/catering",
+        "event": "Lead"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "style": "banner",
+        "label": "Celebration packages",
+        "image_path": "https://cdn.filestackcontent.com/compress=m:true/quality=v:80/cache=expiry:max/no_metadata/HRcnSYIQnOAlvawEaGSb",
+        "url": "https://storage.googleapis.com/msgsndr/p6YfyYdkZetdh1Dzjp8F/media/6981239b767577016b4a4693.pdf"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "style": "banner",
+        "label": "D Spot Rewards",
+        "image_path": "https://cdn.filestackcontent.com/compress=m:true/quality=v:80/cache=expiry:max/no_metadata/l9I0QhSSLCZVAg5UXXfM",
+        "url": "https://dspotdessert.com/rewards/"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "View the menu",
+        "url": "https://dspotdessert.com/full-concept/",
+        "icon": "menu"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "text": "Grow with D Spot"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://qdojsefcccazbenzkpzu.supabase.co/storage/v1/object/public/assets/dspot-franchise/dspot-fr-storefront-v2.jpg",
+        "chip": "Franchise",
+        "date_tab": "You know D Spot. Now own one.",
+        "sub": "See if you qualify",
+        "cta": "Apply",
+        "url": "https://franchise.dspotdessert.com/?hook=insider",
+        "event": "Lead"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "Careers",
+        "url": "https://dspotdessert.com/jobs/",
+        "icon": "arrow"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "FAQ",
+        "url": "https://dspotdessert.com/faq/",
+        "icon": "arrow"
+      }
+    },
+    {
+      "type": "socials",
+      "data": {
+        "items": [
+          {
+            "icon": "instagram",
+            "url": "https://www.instagram.com/dspotcafe"
+          },
+          {
+            "icon": "tiktok",
+            "url": "https://www.tiktok.com/@dspotcafe"
+          },
+          {
+            "icon": "facebook",
+            "url": "https://www.facebook.com/dspotdessertcafe/"
+          },
+          {
+            "icon": "youtube",
+            "url": "https://www.youtube.com/channel/UCccfg0nmhO24zSjmzuYOr_Q/videos"
+          }
+        ]
+      }
+    }
+  ]
+}

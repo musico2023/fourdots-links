@@ -1,0 +1,247 @@
+{
+  "client": {
+    "name": "Malleable Jewellers",
+    "slug": "malleable",
+    "domains": [],
+    "is_live": false,
+    "theme": {
+      "colors": {
+        "bg": "#F9F6F2",
+        "surface": "#F3EDE7",
+        "text": "#282828",
+        "muted": "#6E6863",
+        "line": "#E2D8CD",
+        "accent": "#282828",
+        "accent_text": "#F3EDE7"
+      },
+      "fonts": {
+        "display": {
+          "source": "google",
+          "family": "Roboto Condensed",
+          "weights": "400;500;600"
+        },
+        "heading": {
+          "source": "google",
+          "family": "Cormorant Garamond",
+          "weights": "400;500"
+        },
+        "body": {
+          "source": "google",
+          "family": "Roboto",
+          "weights": "300;400;500"
+        }
+      },
+      "radius": 2,
+      "button_shape": "square",
+      "heading_case": "upper",
+      "heading_tracking": 0.14,
+      "card_style": "flat",
+      "section_style": "label",
+      "max_width": 440
+    },
+    "settings": {
+      "tz": "America/Toronto",
+      "default_tag": "malleable-list",
+      "pixel_id": "1026244964235266",
+      "utm": {
+        "enabled": true,
+        "source": "instagram",
+        "medium": "social",
+        "campaign": "link_in_bio"
+      },
+      "seo_title": "Malleable Jewellers · Heirloom redesign and custom work in Toronto",
+      "seo_description": "Fairmined gold, heirloom redesign and custom pieces, made at our studio at 2140 Dundas St W, Toronto.",
+      "favicon_path": "https://malleable.ca/cdn/shop/files/logomark_beige.png",
+      "hide_footer": true
+    }
+  },
+  "blocks": [
+    {
+      "type": "header",
+      "data": {
+        "image_path": "https://malleable.ca/cdn/shop/files/OGnkQ32z.png?v=1710363197&width=400",
+        "image_style": "logo",
+        "tagline": "Heirloom redesign & custom work",
+        "sub": "Studio on Dundas West · Toronto"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://malleable.ca/cdn/shop/files/Web-76.jpg?width=1200",
+        "chip": "Heirloom redesign",
+        "date_tab": "Redesign an heirloom",
+        "sub": "Reset the stones and gold you already have",
+        "cta": "See how",
+        "url": "https://malleable.ca/pages/heirloom-redesign",
+        "event": "ViewContent"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://malleable.ca/cdn/shop/files/DSC01336.jpg?width=1200",
+        "date_tab": "Book a design consultation",
+        "sub": "In studio on Dundas or online",
+        "cta": "Book",
+        "url": "https://app.acuityscheduling.com/schedule.php?owner=32622022",
+        "event": "Schedule"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "text": "Holiday"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://malleable.ca/cdn/shop/collections/gifts-355107.jpg?width=1200",
+        "chip": "Holiday",
+        "date_tab": "Gifts",
+        "sub": "Fairmined gold and silver, made in Toronto",
+        "cta": "Shop gifts",
+        "url": "https://malleable.ca/collections/gifts",
+        "event": "ViewContent"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "Gift cards",
+        "note": "Delivered by email",
+        "url": "https://malleable.ca/collections/gift-cards",
+        "icon": "gift"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "text": "Shop"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://malleable.ca/cdn/shop/collections/engagements-489783.jpg?width=1200",
+        "date_tab": "Engagement rings",
+        "sub": "Fairmined gold, ethically sourced stones",
+        "cta": "Shop",
+        "url": "https://malleable.ca/collections/engagement-rings"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://malleable.ca/cdn/shop/collections/new-collection-826890.jpg?width=1200",
+        "chip": "Just dropped",
+        "date_tab": "New Collection",
+        "cta": "Explore",
+        "url": "https://malleable.ca/collections/new-collection"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "style": "banner",
+        "label": "Kimberlite collection",
+        "image_path": "https://malleable.ca/cdn/shop/files/malleable_kimberlite_banner.jpg?width=1200",
+        "url": "https://malleable.ca/collections/kimberlite"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://malleable.ca/cdn/shop/files/Creation.jpg?width=1200",
+        "date_tab": "Custom process",
+        "sub": "How a custom piece comes together",
+        "cta": "Learn more",
+        "url": "https://malleable.ca/pages/custom-process"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "Trade in old gold",
+        "note": "For a gift card or e-transfer",
+        "url": "https://app.acuityscheduling.com/schedule.php?owner=32622022&appointmentType=64611908",
+        "icon": "calendar",
+        "event": "Schedule"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "Shop all",
+        "url": "https://malleable.ca/collections",
+        "icon": "bag"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "text": "Visit the studio"
+      }
+    },
+    {
+      "type": "locations",
+      "data": {
+        "items": [
+          {
+            "key": "dundas-west",
+            "name": "Malleable",
+            "address": "2140 Dundas St W, Toronto, ON M6R 1X2",
+            "map": true,
+            "map_query": "Malleable Jewellers, 2140 Dundas St W, Toronto",
+            "phone": "+1 647-262-3282",
+            "note": "Walk-ins Saturday and Sunday, 1 to 6pm.\nOther times by appointment.",
+            "hours": [
+              "1pm – 6pm",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1pm – 6pm"
+            ],
+            "actions": [
+              {
+                "kind": "directions",
+                "label": "Get directions"
+              },
+              {
+                "kind": "book",
+                "label": "Book a visit",
+                "url": "https://app.acuityscheduling.com/schedule.php?owner=32622022"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "socials",
+      "data": {
+        "items": [
+          {
+            "icon": "instagram",
+            "url": "https://www.instagram.com/malleablejewellers"
+          },
+          {
+            "icon": "facebook",
+            "url": "https://www.facebook.com/malleablejewellers/"
+          },
+          {
+            "icon": "email",
+            "url": "mailto:inquiries@malleable.ca"
+          },
+          {
+            "icon": "web",
+            "url": "https://malleable.ca"
+          }
+        ]
+      }
+    }
+  ]
+}

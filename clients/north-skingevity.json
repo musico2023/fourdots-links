@@ -1,0 +1,230 @@
+{
+  "client": {
+    "name": "North Skingevity",
+    "slug": "north-skingevity",
+    "domains": [],
+    "is_live": false,
+    "theme": {
+      "colors": {
+        "bg": "#FBF8F3",
+        "surface": "#F5EFE6",
+        "text": "#1F3A31",
+        "muted": "#5E6F67",
+        "line": "#D2B988",
+        "accent": "#0F3B2E",
+        "accent_text": "#FBF8F3"
+      },
+      "fonts": {
+        "display": {
+          "source": "google",
+          "family": "Montserrat",
+          "weights": "400;500;600"
+        },
+        "heading": {
+          "source": "google",
+          "family": "Cormorant Garamond",
+          "weights": "400;500;600"
+        },
+        "body": {
+          "source": "google",
+          "family": "Montserrat",
+          "weights": "300;400;500"
+        }
+      },
+      "radius": 14,
+      "button_shape": "pill",
+      "heading_case": "upper",
+      "heading_tracking": 0.08,
+      "card_style": "outline",
+      "section_style": "label",
+      "max_width": 460
+    },
+    "settings": {
+      "tz": "America/Toronto",
+      "default_tag": "north-skingevity-list",
+      "pixel_id": "1864945831535107",
+      "utm": {
+        "enabled": true,
+        "source": "instagram",
+        "medium": "social",
+        "campaign": "link_in_bio"
+      },
+      "seo_title": "North Skingevity · Medical aesthetics and longevity in Vaughan",
+      "seo_description": "Physician-led medical aesthetics and longevity clinic inside York Major Medical Centre, Vaughan. Book a complimentary consultation.",
+      "favicon_path": "https://www.northskingevity.com/assets/site/logo-gold-h.png",
+      "hide_footer": true
+    }
+  },
+  "blocks": [
+    {
+      "type": "header",
+      "data": {
+        "image_path": "https://www.northskingevity.com/assets/site/logo-gold-h.png",
+        "image_style": "logo",
+        "tagline": "Medical aesthetics & longevity",
+        "sub": "Physician-led · Vaughan"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "a7e49991-247d-4ea8-8b2b-4e21f82b2cc1/uploads/mxe4ez66-consultation.jpg",
+        "chip": "New clients",
+        "date_tab": "Complimentary consultation",
+        "sub": "No cost · No obligation",
+        "cta": "Book",
+        "url": "https://go.northskingevity.com/#book",
+        "event": "Schedule",
+        "focus": "top"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "Book a complimentary consultation",
+        "note": "Skin assessment and a plan built around you",
+        "url": "https://go.northskingevity.com/#book",
+        "style": "primary",
+        "icon": "calendar",
+        "event": "Schedule"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "Book online",
+        "note": "Returning clients",
+        "url": "https://northskingevity.janeapp.com",
+        "icon": "calendar",
+        "event": "Schedule"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "Call (905) 695-5744",
+        "url": "tel:+19056955744",
+        "icon": "phone",
+        "event": "Contact"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "text": "Explore"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://www.northskingevity.com/assets/oxygeneo-facial.jpg",
+        "date_tab": "Treatments",
+        "sub": "OxyGeneo, peels, microneedling, LED",
+        "cta": "Explore",
+        "url": "https://www.northskingevity.com/treatments"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://www.northskingevity.com/assets/site/team/aviva-fliker.jpg",
+        "focus": "top",
+        "date_tab": "Meet the care team",
+        "sub": "Led by Dr. Aviva Fliker, ENT surgeon",
+        "cta": "Meet us",
+        "url": "https://www.northskingevity.com/about#team"
+      }
+    },
+    {
+      "type": "card",
+      "data": {
+        "image_path": "https://www.northskingevity.com/assets/noon-collection.jpg",
+        "date_tab": "Noon skincare",
+        "sub": "Professional home care",
+        "cta": "Shop",
+        "url": "https://www.northskingevity.com/skincare"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "Results",
+        "note": "Before and after",
+        "url": "https://www.northskingevity.com/results",
+        "icon": "arrow"
+      }
+    },
+    {
+      "type": "button",
+      "data": {
+        "label": "Client reviews",
+        "url": "https://www.northskingevity.com/reviews",
+        "icon": "star"
+      }
+    },
+    {
+      "type": "heading",
+      "data": {
+        "text": "Visit"
+      }
+    },
+    {
+      "type": "locations",
+      "data": {
+        "items": [
+          {
+            "key": "vaughan",
+            "name": "North Skingevity",
+            "address": "191 McNaughton Rd E, Unit 302, Vaughan, ON L6A 4E2",
+            "map": true,
+            "map_query": "191 McNaughton Rd E, Vaughan, ON L6A 4E2",
+            "note": "Inside York Major Medical Centre, Unit 302.",
+            "phone": "+1 905-695-5744",
+            "hours": [
+              "",
+              "10am – 6pm",
+              "10am – 6pm",
+              "10am – 6pm",
+              "10am – 6pm",
+              "10am – 6pm",
+              "10am – 6pm"
+            ],
+            "actions": [
+              {
+                "kind": "directions",
+                "label": "Get directions"
+              },
+              {
+                "kind": "call",
+                "label": "Call"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "socials",
+      "data": {
+        "items": [
+          {
+            "icon": "instagram",
+            "url": "https://www.instagram.com/northskingevity"
+          },
+          {
+            "icon": "phone",
+            "url": "tel:+19056955744"
+          },
+          {
+            "icon": "email",
+            "url": "mailto:info@northskingevity.com"
+          },
+          {
+            "icon": "web",
+            "url": "https://www.northskingevity.com"
+          }
+        ]
+      }
+    }
+  ]
+}
