@@ -79,12 +79,14 @@ module.exports = async (req, res) => {
       const d = blk.data || {};
       if (d.age_gate && b.over21 !== true) return res.status(400).json({ error: "Confirm you are 21 or older to join." });
       const g = await rpc("srv_ghl", { p_client: blk.client_id });
-      const group = String(d.ml_group || g.ml_group || "").trim();
+      // One group ID or several, comma-separated (e.g. the main waitlist plus a bio-only group for counting).
+      const groups = [...new Set(String(d.ml_group || g.ml_group || "").split(",").map(x => x.trim()).filter(Boolean))];
+      const group = groups.join(",");
       const tags = [...new Set([g.default_tag, d.tag].map(x => String(x || "").trim()).filter(Boolean))];
       const consent = d.consent || g.consent || `I agree to get emails from ${g.name}. Unsubscribe anytime.`;
       let status = "not_connected";
-      if (g.ml_key && /^\d+$/.test(group)) {
-        try { await mlUpsert(g.ml_key, { email, groups: [group] }); status = "synced"; } catch (e) { console.error(e.message); status = "error"; }
+      if (g.ml_key && groups.length && groups.every(x => /^\d+$/.test(x))) {
+        try { await mlUpsert(g.ml_key, { email, groups }); status = "synced"; } catch (e) { console.error(e.message); status = "error"; }
       }
       const id = await rpc("srv_signup", { p_id: null, p_client: blk.client_id, p_block: b.block, p_phone: null, p_email: email, p_first: null, p_tags: tags, p_contact: group ? "ml:" + group : null, p_status: status, p_consent: consent });
       return res.status(200).json({ ok: true, token: sign({ id, c: blk.client_id, e: email, t: Date.now() }) });
