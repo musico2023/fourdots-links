@@ -157,7 +157,7 @@
   });
 
   /* stepped signup: phone, then email, then first name; each step saves on its own */
-  const STEPS = [
+  const TEXT_STEPS = [
     { key: "phone", k: "Step 1 of 3", type: "tel", mode: "tel", ac: "tel", ph: "(416) 555-0123", btn: "Continue" },
     { key: "email", k: "Step 2 of 3", t: "Add your email", p: "So nothing gets lost if you miss a text.", type: "email", mode: "email", ac: "email", ph: "Email address", btn: "Continue", skip: true },
     { key: "name", k: "Step 3 of 3", t: "What should we call you?", p: "First name only.", type: "text", mode: "text", ac: "given-name", ph: "First name", btn: "Finish", skip: true },
@@ -171,38 +171,46 @@
     const r = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Something went wrong. Try again."); return j;
   }
+  /* MailerLite signups are email first, then an optional first name. */
+  const ML_STEPS = [
+    { key: "ml_email", k: "Step 1 of 2", type: "email", mode: "email", ac: "email", ph: "Email address", btn: "Join the list" },
+    { key: "ml_name", k: "Step 2 of 2", t: "What should we call you?", p: "First name only.", type: "text", mode: "text", ac: "given-name", ph: "First name", btn: "Finish", skip: true },
+  ];
   $$("[data-signup]").forEach(root => {
-    const blockId = root.dataset.signup, title = root.dataset.title, body = root.dataset.body;
-    if (store.get("links_su_" + blockId)) { root.innerHTML = `<div class="top"><span class="k">You're on the list</span><span class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><h3 class="d">${esc(root.dataset.doneTitle)}</h3><p>${esc(root.dataset.done)}</p>`; return; }
+    const blockId = root.dataset.signup, title = root.dataset.title, body = root.dataset.body, ml = root.dataset.via === "ml", STEPS = ml ? ML_STEPS : TEXT_STEPS;
+    const age = ml ? root.dataset.age || "" : "", consent = ml ? root.dataset.consent : L.consent, dots = STEPS.map(() => "<i></i>").join(""), allOn = STEPS.map(() => '<i class="on"></i>').join("");
+    if (store.get("links_su_" + blockId)) { root.innerHTML = `<div class="top"><span class="k">You're on the list</span><span class="steps">${allOn}</span></div><h3 class="d">${esc(root.dataset.doneTitle)}</h3><p>${esc(root.dataset.done)}</p>`; return; }
     let step = 0, token = null;
-    root.innerHTML = `<div class="top"><span class="k"></span><span class="steps"><i class="on"></i><i></i><i></i></span></div><h3 class="d"></h3><p></p>
-      <form novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input class="ji"><div class="err" hidden></div>
-      <div class="acts"><button class="go" type="submit"></button><button class="skip" type="button" hidden>Skip</button></div><div class="fine">${esc(L.consent)}</div></form>`;
+    root.innerHTML = `<div class="top"><span class="k"></span><span class="steps">${dots}</span></div><h3 class="d"></h3><p></p>
+      <form novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input class="ji">${age ? `<label class="age"><input type="checkbox" class="ag"> <span>${esc(age)}</span></label>` : ""}<div class="err" hidden></div>
+      <div class="acts"><button class="go" type="submit"></button><button class="skip" type="button" hidden>Skip</button></div><div class="fine">${esc(consent)}</div></form>`;
     const q = s => root.querySelector(s), i = q(".ji");
     const show = () => {
       const S = STEPS[step];
       q(".k").textContent = S.k; [...q(".steps").children].forEach((x, n) => x.classList.toggle("on", n <= step));
       q("h3").textContent = step ? S.t : title; q("p").textContent = step ? S.p : body; q("p").hidden = !q("p").textContent;
       i.value = ""; i.type = S.type; i.inputMode = S.mode; i.autocomplete = S.ac; i.placeholder = S.ph; i.setAttribute("aria-label", S.ph);
-      q(".go").textContent = S.btn; q(".skip").hidden = !S.skip; q(".fine").hidden = step !== 0; q(".err").hidden = true;
+      q(".go").textContent = S.btn; q(".skip").hidden = !S.skip; q(".fine").hidden = step !== 0; q(".err").hidden = true; if (q(".age")) q(".age").hidden = step !== 0;
       if (step) i.focus();
     };
     const done = () => {
       store.set("links_su_" + blockId, "1");
-      root.innerHTML = `<div class="top"><span class="k">You're on the list</span><span class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><h3 class="d">${esc(root.dataset.doneTitle)}</h3><p>${esc(root.dataset.done)}</p>`;
+      root.innerHTML = `<div class="top"><span class="k">You're on the list</span><span class="steps">${allOn}</span></div><h3 class="d">${esc(root.dataset.doneTitle)}</h3><p>${esc(root.dataset.done)}</p>`;
     };
     q("form").addEventListener("submit", async e => {
       e.preventDefault();
       const v = i.value.trim(), S = STEPS[step];
       if (!v) { q(".err").textContent = "Fill this in to continue."; q(".err").hidden = false; return; }
+      if (S.key === "ml_email" && age && !q(".ag").checked) { q(".err").textContent = "Confirm you are 21 or older to join."; q(".err").hidden = false; return; }
       q(".go").disabled = true; q(".err").hidden = true;
       try {
         const b = { step: S.key, token, block: blockId, website: q(".hp").value };
         if (S.key === "phone") { b.phone = v; b.loc = window.LINKS_LOC || ""; }
         if (S.key === "email") b.email = v;
-        if (S.key === "name") b.firstName = v;
+        if (S.key === "name" || S.key === "ml_name") b.firstName = v;
+        if (S.key === "ml_email") { b.email = v; b.over21 = age ? q(".ag").checked : null; }
         const j = await send(b); token = j.token;
-        if (S.key === "phone") { px("track", "Lead", { content_name: title }); beacon("lead", blockId); }
+        if (S.key === "phone" || S.key === "ml_email") { px("track", "Lead", { content_name: title }); beacon("lead", blockId); }
         if (!token || step === STEPS.length - 1) return done();
         step++; show();
       } catch (err) { q(".err").textContent = err.message; q(".err").hidden = false; }

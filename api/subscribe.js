@@ -8,6 +8,12 @@ const ANON = process.env.SUPABASE_ANON_KEY;
 const KEY = process.env.LINKS_SERVER_KEY;
 const SIGN = process.env.LINKS_SIGNING_SECRET;
 const GHL = "https://services.leadconnectorhq.com";
+const ML = "https://connect.mailerlite.com/api";
+// MailerLite upsert: a new email is added to the groups; an existing subscriber keeps their groups and gets these too.
+async function mlUpsert(key, body) {
+  const r = await fetch(ML + "/subscribers", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(8000) });
+  const t = await r.text(); if (r.status !== 200 && r.status !== 201) throw new Error(`MailerLite ${r.status}: ${t.slice(0, 200)}`);
+}
 
 async function rpc(fn, args) {
   const r = await fetch(`${SUPA}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, "Content-Type": "application/json" }, body: JSON.stringify({ p_key: KEY, ...args }) });
@@ -61,6 +67,38 @@ module.exports = async (req, res) => {
       }
       const id = await rpc("srv_signup", { p_id: null, p_client: blk.client_id, p_block: b.block, p_phone: phone, p_email: null, p_first: null, p_tags: tags, p_contact: contact, p_status: status, p_consent: consent });
       return res.status(200).json({ ok: true, token: sign({ id, c: blk.client_id, g: contact, t: Date.now() }) });
+    }
+
+    // MailerLite signups (clients whose Settings send signups to MailerLite): email first, then an optional first name.
+    if (b.step === "ml_email") {
+      const email = String(b.email || "").trim().toLowerCase();
+      if (!emailOk(email) || email.length > 254) return res.status(400).json({ error: "Enter a valid email." });
+      if (!/^[0-9a-f-]{36}$/i.test(b.block || "")) return res.status(400).json({ error: "Refresh the page and try again." });
+      const blk = await rpc("srv_block", { p_block: b.block });
+      if (!blk || blk.type !== "signup") return res.status(400).json({ error: "This signup isn't available." });
+      const d = blk.data || {};
+      if (d.age_gate && b.over21 !== true) return res.status(400).json({ error: "Confirm you are 21 or older to join." });
+      const g = await rpc("srv_ghl", { p_client: blk.client_id });
+      const group = String(d.ml_group || g.ml_group || "").trim();
+      const tags = [...new Set([g.default_tag, d.tag].map(x => String(x || "").trim()).filter(Boolean))];
+      const consent = d.consent || g.consent || `I agree to get emails from ${g.name}. Unsubscribe anytime.`;
+      let status = "not_connected";
+      if (g.ml_key && /^\d+$/.test(group)) {
+        try { await mlUpsert(g.ml_key, { email, groups: [group] }); status = "synced"; } catch (e) { console.error(e.message); status = "error"; }
+      }
+      const id = await rpc("srv_signup", { p_id: null, p_client: blk.client_id, p_block: b.block, p_phone: null, p_email: email, p_first: null, p_tags: tags, p_contact: group ? "ml:" + group : null, p_status: status, p_consent: consent });
+      return res.status(200).json({ ok: true, token: sign({ id, c: blk.client_id, e: email, t: Date.now() }) });
+    }
+    if (b.step === "ml_name") {
+      const s = verify(b.token);
+      if (!s || !s.e) return res.status(400).json({ error: "This signup timed out. Start again." });
+      const first = String(b.firstName || "").trim().slice(0, 60);
+      if (!first) return res.status(400).json({ error: "Enter your first name." });
+      const g = await rpc("srv_ghl", { p_client: s.c });
+      let status = null;
+      if (g && g.ml_key) { try { await mlUpsert(g.ml_key, { email: s.e, fields: { name: first } }); } catch (e) { console.error(e.message); status = "error"; } }
+      await rpc("srv_signup", { p_id: s.id, p_client: s.c, p_block: null, p_phone: null, p_email: null, p_first: first, p_tags: null, p_contact: null, p_status: status, p_consent: null });
+      return res.status(200).json({ ok: true, token: b.token });
     }
 
     if (b.step === "email" || b.step === "name") {

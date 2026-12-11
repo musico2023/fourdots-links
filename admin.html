@@ -201,7 +201,7 @@ const TYPES = {
   button: { n: "Button", sum: d => d.label },
   card: { n: "Image card", sum: d => d.date_tab || d.title || d.cta },
   booking: { n: "Booking", sum: d => d.label },
-  signup: { n: "Text signup", sum: d => d.title },
+  signup: { n: "Signup", sum: d => d.title },
   locations: { n: "Locations", sum: d => (d.items || []).map(x => x.name).join(" · ") },
   page_link: { n: "Sub-page link", sum: d => d.title },
   text: { n: "Text", sum: d => d.heading || String(d.body || "").slice(0, 60) },
@@ -229,7 +229,8 @@ function formFor(b) {
       + F.days(d, "feature_days", "Push to the top on", "Moves this card first on those days, ahead of the rest.")
       + F.locs(d, "locs", "Locations", "Cards for the location a visitor picked move ahead of the other location's cards. Leave unticked for both.") };
     case "booking": return { html: F.text(d, "label", "Button label", "", "Book a session") + F.text(d, "note", "Small line under the label") + F.text(d, "url", "Booking link", "Acuity, Calendly, OpenTable, GHL calendar…") + `<div class="grid2">${F.sel(d, "mode", "Opens", [["", "Over the page (sheet)"], ["link", "New tab"]])}${F.sel(d, "style", "Style", [["", "Accent colour"], ["outline", "Standard"]])}</div>` };
-    case "signup": return { html: F.text(d, "title", "Title", "", "Stay in the loop") + F.area(d, "body", "Intro") + F.text(d, "tag", "Extra GHL tag for this form", "Added on top of the client's default tag and the chosen location") + F.text(d, "done_title", "Done title") + F.text(d, "done_text", "Done message") };
+    case "signup": return { html: F.text(d, "title", "Title", "", "Stay in the loop") + F.area(d, "body", "Intro") + F.text(d, "tag", "Extra tag for this form", "Added on top of the client's default tag (and the chosen location, for text signups)") + F.text(d, "done_title", "Done title") + F.text(d, "done_text", "Done message")
+      + `<p class="hint" style="margin:14px 0 6px">MailerLite only (Settings › Signups go to: MailerLite)</p>` + F.text(d, "ml_group", "MailerLite group ID", "Blank uses the client's default group") + F.area(d, "consent", "Consent line under the email field", "Blank uses the client's consent line") + `<div class="grid2">${F.sel(d, "age_gate", "Ask for age", [["", "No"], ["1", "Yes: a 21+ checkbox"]])}${F.text(d, "age_label", "Age checkbox text", "I am 21 or older")}</div>` };
     case "page_link": return { img: ["image_path", "Thumbnail"], html: F.text(d, "title", "Title") + F.text(d, "sub", "Small line") + F.sel(d, "page_slug", "Opens page", S.pages.filter(p => p.slug).map(p => [p.slug, p.title || p.slug])) };
     case "text": return { html: F.text(d, "heading", "Heading") + F.area(d, "body", "Body", "New line = paragraph. Lines starting with - are bullets. **bold** and [link](https://…) work.") };
     case "socials": return { list: "socials" };
@@ -399,7 +400,7 @@ async function vSettings() {
     <div class="grid2">${F.text(c, "name", "Client name")}${F.text(c, "slug", "Preview address", "/c/" + esc(c.slug))}</div>
     <div class="f"><label>Domains</label><input id="sdom" value="${esc((c.domains || []).join(", "))}" placeholder="bio.client.com"><div class="hint">Point a CNAME for each one to cname.vercel-dns.com, then Fourdots adds it in Vercel.</div></div>
     ${F.chk(c, "is_live", "Live (lets search engines index the page)")}
-    <h3>Signups and tracking</h3><div class="grid2">${F.text(s, "default_tag", "Default GHL tag", "Every signup gets this tag")}${F.text(s, "pixel_id", "Meta pixel ID")}</div>
+    <h3>Signups and tracking</h3><div class="grid2">${F.sel(s, "signup_via", "Signups go to", [["", "GoHighLevel (text signup)"], ["mailerlite", "MailerLite (email signup)"]])}${F.text(s, "ml_group", "Default MailerLite group ID", "Used by signups with no group of their own")}</div><div class="grid2">${F.text(s, "default_tag", "Default tag", "Every signup gets this tag")}${F.text(s, "pixel_id", "Meta pixel ID")}</div>
     <div class="grid2">${F.text(s, "tz", "Time zone", "", "America/Toronto")}<div></div></div>
     ${F.area(s, "consent_text", "Consent line under the phone field", "Leave blank for the standard wording with the client's name.")}
     <h3>Link tagging (UTM)</h3><div class="grid2"><div class="f"><label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="uon" ${s.utm.enabled === false ? "" : "checked"}>Add UTM tags to outbound links</label></div><div></div>
@@ -408,13 +409,14 @@ async function vSettings() {
     <h3>Search and sharing</h3>${F.text(s, "seo_title", "Page title")}${F.area(s, "seo_description", "Description")}
     <div id="simg"></div>${F.chk(s, "hide_footer", "Hide “Made by Fourdots”")}
     <button class="b p" id="ssave">Save settings</button></div>
-    <div class="card" style="margin-top:16px" id="ghl"><h2>GoHighLevel</h2><div class="hint">Loading…</div></div>`;
+    <div class="card" style="margin-top:16px" id="ghl"><h2>GoHighLevel</h2><div class="hint">Loading…</div></div>
+    <div class="card" style="margin-top:16px" id="mlc"><h2>MailerLite</h2><div class="hint">Loading…</div></div>`;
   $("#simg").append(imageField("Favicon (square PNG)", s.favicon_path, p => s.favicon_path = p), imageField("Share image (1200×630)", s.og_image_path, p => s.og_image_path = p));
   $("#ssave").onclick = async () => {
     const box = v.querySelector(".card");
     const u = { name: $("[data-k=name]", box).value.trim(), slug: $("[data-k=slug]", box).value.trim().toLowerCase(), is_live: $("[data-k=is_live]", box).checked,
       domains: $("#sdom").value.split(/[\s,]+/).map(x => x.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "")).filter(Boolean) };
-    ["default_tag", "pixel_id", "tz", "consent_text", "seo_title", "seo_description"].forEach(k => { const val = $(`[data-k=${k}]`, box).value.trim(); if (val) s[k] = val; else delete s[k]; });
+    ["signup_via", "ml_group", "default_tag", "pixel_id", "tz", "consent_text", "seo_title", "seo_description"].forEach(k => { const val = $(`[data-k=${k}]`, box).value.trim(); if (val) s[k] = val; else delete s[k]; });
     s.hide_footer = $("[data-k=hide_footer]", box).checked;
     s.utm = { enabled: $("#uon").checked }; $$("[data-u]", box).forEach(el => { if (el.value.trim()) s.utm[el.dataset.u] = el.value.trim(); });
     s.domains_for_utm = u.domains;
@@ -429,6 +431,13 @@ async function vSettings() {
       <div class="f"><label>Location ID</label><input id="gloc" value="${esc(st.location_id || "")}"></div></div><button class="b p" id="gsave">Save connection</button>` : '<p class="hint">Only Fourdots admins can change the connection.</p>'}`;
     if ($("#gsave")) $("#gsave").onclick = async () => { try { must(await sb.rpc("set_ghl", { p_client: c.id, p_pit: $("#gpit").value.trim(), p_location: $("#gloc").value.trim() })); toast("GHL connection saved"); vSettings(); } catch (e) { toast(e.message, true); } };
   } catch (e) { g.innerHTML = `<h2>GoHighLevel</h2><p class="hint">${esc(e.message)}</p>`; }
+  const m = $("#mlc");
+  try {
+    const st = must(await sb.rpc("ml_status", { p_client: c.id })) || {};
+    m.innerHTML = `<h2>MailerLite</h2><p>${st.connected ? `<span class="pill good">Connected</span> key ending ${esc(st.key_tail)}` : '<span class="pill bad">Not connected</span> Email signups are still saved here and can be exported.'}</p>
+      ${S.me.admin ? `<div class="grid2"><div class="f"><label>API key (MailerLite › Integrations › API)</label><input id="mlkey" type="password" autocomplete="off" placeholder="${st.connected ? "Paste a new key to replace it" : "Paste the key"}"></div></div><button class="b s" id="mlsave">Save MailerLite key</button>` : '<p class="hint">Only Fourdots admins can change this.</p>'}`;
+    if ($("#mlsave")) $("#mlsave").onclick = async () => { try { must(await sb.rpc("set_mailerlite", { p_client: c.id, p_key: $("#mlkey").value.trim() })); toast("MailerLite key saved"); vSettings(); } catch (e) { toast(e.message, true); } };
+  } catch (e) { m.innerHTML = `<h2>MailerLite</h2><p class="hint">${esc(e.message)}</p>`; }
 }
 
 /* ---------- signups ---------- */
