@@ -120,7 +120,7 @@
   $$("[data-rsv]").forEach(f => {
     const pan = f.closest("[data-pan]"), a = $("a", f), base = f.dataset.rsv;
     let hours = []; try { hours = JSON.parse((pan && pan.dataset.hours) || "[]"); } catch {}
-    const [P, D, T] = ["p", "d", "t"].map(n => $(`select[name=${n}]`, f));
+    const [P, T] = ["p", "t"].map(n => $(`select[name=${n}]`, f)), B = $(".dbtn", f), C = $(".rcal", f);
     P.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${i === 1 ? "selected" : ""}>${i + 1}</option>`).join("") + `<option value="13">13+</option>`;
     const parts = new Intl.DateTimeFormat("en-CA", { timeZone: L.tz || "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
     const g = k => +(parts.find(x => x.type === k) || {}).value;
@@ -130,28 +130,58 @@
       const out = []; for (let m = Math.ceil(s[0] / 30) * 30; m <= Math.min(s[1] - 60, 1410); m += 30) if (!isToday || m > nowM + 30) out.push(m);
       return out;
     };
-    const days = [];
-    for (let i = 0; i < 21 && days.length < 14; i++) {
-      const d = new Date(today + i * 864e5), dow = d.getUTCDay(), s = slots(dow, i === 0);
-      if (!s.length) continue;
+    /* Day is a month calendar: any open day in the next AHEAD days; closed days are greyed out. */
+    const AHEAD = 90, DAY = 864e5;
+    const info = i => {
+      if (i < 0 || i > AHEAD) return null;
+      const d = new Date(today + i * DAY), s = slots(d.getUTCDay(), i === 0);
+      if (!s.length) return null;
       const label = i === 0 ? "Today" : i === 1 ? "Tomorrow" : d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
-      days.push({ iso: d.toISOString().slice(0, 10), label, s });
-    }
-    if (!days.length) { f.querySelector(".rsel").hidden = true; return; }
-    D.innerHTML = days.map((d, i) => `<option value="${i}">${esc(d.label)}</option>`).join("");
+      return { i, iso: d.toISOString().slice(0, 10), label, s };
+    };
+    let cur = null;
+    for (let i = 0; i <= AHEAD && !cur; i++) cur = info(i);
+    if (!cur) { f.querySelector(".rsel").hidden = true; return; }
+    const ym = t => { const d = new Date(t); return d.getUTCFullYear() * 12 + d.getUTCMonth(); };
+    const minYm = ym(today), maxYm = ym(today + AHEAD * DAY);
+    let view = ym(today + cur.i * DAY);
+    const drawCal = () => {
+      const y = Math.floor(view / 12), m = view % 12, start = Date.UTC(y, m, 1), lead = new Date(start).getUTCDay();
+      const n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      const title = new Date(start).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" });
+      let cells = "";
+      for (let k = 0; k < lead; k++) cells += "<span></span>";
+      for (let dd = 1; dd <= n; dd++) {
+        const t = Date.UTC(y, m, dd), i = Math.round((t - today) / DAY), ok = info(i);
+        const nice = new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" });
+        cells += `<button type="button" data-i="${i}" class="${i === cur.i ? "sel" : ""} ${i === 0 ? "now" : ""}" ${ok ? "" : "disabled"} aria-label="${esc(nice)}${ok ? "" : ", closed"}"${i === cur.i ? ' aria-pressed="true"' : ""}>${dd}</button>`;
+      }
+      C.innerHTML = `<div class="ch"><button type="button" data-nav="-1" aria-label="Previous month" ${view <= minYm ? "disabled" : ""}>&lsaquo;</button><span>${esc(title)}</span><button type="button" data-nav="1" aria-label="Next month" ${view >= maxYm ? "disabled" : ""}>&rsaquo;</button></div>`
+        + `<div class="g">${["S", "M", "T", "W", "T", "F", "S"].map(w => `<span class="wd">${w}</span>`).join("")}${cells}</div>`;
+    };
+    const openCal = on => { C.hidden = !on; B.setAttribute("aria-expanded", String(on)); if (on) { view = ym(today + cur.i * DAY); drawCal(); } };
+    B.onclick = () => openCal(C.hidden);
+    C.onclick = e => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      if (b.dataset.nav) { view += +b.dataset.nav; drawCal(); return; }
+      const d = info(+b.dataset.i); if (!d) return;
+      cur = d; B.textContent = d.label; openCal(false); fillT(+T.value); update(); B.focus();
+    };
+    f.addEventListener("keydown", e => { if (e.key === "Escape" && !C.hidden) { openCal(false); B.focus(); } });
+    document.addEventListener("click", e => { if (!C.hidden && !f.contains(e.target)) openCal(false); });
+    B.textContent = cur.label;
     const fillT = keep => {
-      const s = days[+D.value].s, want = keep != null && s.includes(keep) ? keep : s.includes(1140) ? 1140 : (s.find(m => m >= 1080) ?? s[0]);
+      const s = cur.s, want = keep != null && s.includes(keep) ? keep : s.includes(1140) ? 1140 : (s.find(m => m >= 1080) ?? s[0]);
       T.innerHTML = s.map(m => `<option value="${m}" ${m === want ? "selected" : ""}>${fmtT(m)}</option>`).join("");
     };
     const update = () => {
       try {
-        const d = days[+D.value], m = +T.value, dt = `${d.iso}T${pad(Math.floor(m / 60))}:${pad(m % 60)}:00`;
+        const d = cur, m = +T.value, dt = `${d.iso}T${pad(Math.floor(m / 60))}:${pad(m % 60)}:00`;
         const u = new URL(base);
         u.searchParams.set("covers", P.value); u.searchParams.set("dateTime", dt); u.searchParams.set("p", P.value); u.searchParams.set("sd", dt);
         a.href = u.toString();
       } catch {}
     };
-    D.onchange = () => { fillT(+T.value); update(); };
     P.onchange = T.onchange = update;
     fillT(); update();
   });
