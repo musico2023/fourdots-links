@@ -162,6 +162,7 @@
     const openCal = on => { C.hidden = !on; B.setAttribute("aria-expanded", String(on)); if (on) { view = ym(today + cur.i * DAY); drawCal(); } };
     B.onclick = () => openCal(C.hidden);
     C.onclick = e => {
+      e.stopPropagation(); // the calendar redraws under the click, so the page-level "click outside" check must not see it
       const b = e.target.closest("button"); if (!b || b.disabled) return;
       if (b.dataset.nav) { view += +b.dataset.nav; drawCal(); return; }
       const d = info(+b.dataset.i); if (!d) return;
